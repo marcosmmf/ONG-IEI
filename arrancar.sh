@@ -57,6 +57,7 @@ lanzar "Wrapper CAN"     wrapper_can  8003
 lanzar "API de carga"    api_carga    8004
 lanzar "API de búsqueda" api_busqueda 8005
 
+"$PY" -m servicios.config_web   # web/config.js con la clave de CARTO del .env
 "$PY" -m http.server 8000 --bind "$ESCUCHA" --directory web >/dev/null 2>&1 &
 pids+=($!)
 echo

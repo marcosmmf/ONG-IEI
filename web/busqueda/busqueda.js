@@ -120,7 +120,7 @@ function cambiarVista(vista) {
 // --------------------------------------------------------------------- 3) mapa
 function iniciarMapa() {
   mapa = L.map("mapa", { minZoom: 4 }).fitBounds(ESPANA);
-  // Teselas: CARTO Voyager si hay clave en web/config.js; si no, OpenStreetMap (no necesita clave)
+  // Teselas: CARTO Voyager si hay CARTO_KEY en el .env (web/config.js se genera al arrancar); si no, OpenStreetMap (no necesita clave)
   const clave = window.CONFIG?.CARTO_KEY;
   const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
   L.tileLayer(clave

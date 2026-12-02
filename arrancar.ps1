@@ -50,6 +50,7 @@ try {
     Lanzar "API de carga"    api_carga    8004
     Lanzar "API de búsqueda" api_busqueda 8005
 
+    & $py -m servicios.config_web   # web/config.js con la clave de CARTO del .env
     $procesos += Start-Process $py -NoNewWindow -PassThru -RedirectStandardError "$env:TEMP\ong-web.log" `
         -ArgumentList @("-m", "http.server", "8000", "--bind", $escucha, "--directory", "web")
     Write-Host ""

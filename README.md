@@ -76,8 +76,9 @@ Con los datos completos, lo que no esté en `cache/completa/` se geolocaliza con
 dirección): la primera carga tarda horas. Conviene llenarla una vez (`python cargar.py todas`) y después
 `python cache.py guardar-copia completa`; las siguientes cargas salen de la caché.
 
-**Mapa:** usa las teselas de CARTO si hay clave en `web/config.js` (no se sube a Git; plantilla en
-`web/config.example.js`). Sin ese fichero usa OpenStreetMap, que no necesita clave.
+**Claves:** van todas en `.env` (no se sube a Git; plantilla en `.env.example`): `GEMINI_API_KEY` (clasificar el
+ámbito de CAT) y `CARTO_KEY` (teselas del mapa). Al arrancar se genera `web/config.js` con la de CARTO; sin ella
+el mapa usa OpenStreetMap, que no necesita clave.
 
 ### Estructura
 
