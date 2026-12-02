@@ -12,10 +12,17 @@
 <body>
   <header class="cabecera">
     <a class="marca" href="./">Buscador de ONGD <small>Integración e Interoperabilidad</small></a>
-    <nav class="navegacion">
-      <a href="../busqueda/" aria-current="page">Búsqueda</a>
-      <a href="../carga/">Carga</a>
-    </nav>
+    <div class="derecha">
+      <!-- Dos formas de ver la página: mapa grande, o mapa pequeño al lado del formulario y resultados debajo (como el boceto) -->
+      <div class="vistas" role="group" aria-label="Vista">
+        <button type="button" data-vista="mapa" aria-pressed="true">Mapa grande</button>
+        <button type="button" data-vista="ancha" aria-pressed="false">Mapa pequeño</button>
+      </div>
+      <nav class="navegacion">
+        <a href="../busqueda/" aria-current="page">Búsqueda</a>
+        <a href="../carga/">Carga</a>
+      </nav>
+    </div>
   </header>
 
   <!-- Mientras se carga el almacén al arrancar -->

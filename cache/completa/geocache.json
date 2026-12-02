@@ -376,5 +376,95 @@
   "lat": "41.98311",
   "lon": "2.82493",
   "direccion": "Girona, Cataluña, España"
+ },
+ "I|39.014321,-0.301810": {
+  "lat": "39.014321",
+  "lon": "-0.30181",
+  "direccion": "Carrer de Sant Pere, 17, 46758 Barx, España"
+ },
+ "I|39.472871,-0.370710": {
+  "lat": "39.472871",
+  "lon": "-0.37071",
+  "direccion": "Plaza de Alfonso el Magnánimo, 1, 46003 Valencia, España"
+ },
+ "I|38.545587,-0.134528": {
+  "lat": "38.545587",
+  "lon": "-0.134528",
+  "direccion": "Calle Goya, 31, 03502 Benidorm, España"
+ },
+ "I|40.113144,-0.053650": {
+  "lat": "40.113144",
+  "lon": "-0.05365",
+  "direccion": "Calle Font (La), 28, 12192 Vilafamés, España"
+ },
+ "I|38.821696,-0.050587": {
+  "lat": "38.821696",
+  "lon": "-0.050587",
+  "direccion": "Calle Segaria, 12, 03769 El Ràfol D'almúnia, España"
+ },
+ "I|38.212885,-0.682738": {
+  "lat": "38.212885",
+  "lon": "-0.682738",
+  "direccion": "Carrer Trasvase, 32, 03294 Elche, España"
+ },
+ "I|38.780648,-0.101185": {
+  "lat": "38.780648",
+  "lon": "-0.101185",
+  "direccion": "Carrer Rei En Jaume, 25, el Campell, 03791 Vall de Laguart, España"
+ },
+ "I|38.777852,-0.109413": {
+  "lat": "38.777852",
+  "lon": "-0.109413",
+  "direccion": "Carrer Major, 11, el Campell, 03791 Vall de Laguart, España"
+ },
+ "I|38.773229,-0.126529": {
+  "lat": "38.773229",
+  "lon": "-0.126529",
+  "direccion": "Plaça del Sacrament, 1, Benimaurell, 03791 Vall de Laguart, España"
+ },
+ "I|38.801477,-0.072652": {
+  "lat": "38.801477",
+  "lon": "-0.072652",
+  "direccion": "Calle San Luis Bertran, 16, 03795 Tormos, España"
+ },
+ "I|40.472983,0.473951": {
+  "lat": "40.472983",
+  "lon": "0.473951",
+  "direccion": "carrer del Pare Bover, 12500 Vinaròs, España"
+ },
+ "I|40.158605,-0.168342": {
+  "lat": "40.158605",
+  "lon": "-0.168342",
+  "direccion": "Calle Figueroles D'alcalaten, 13, 12118 Useras/les Useres, España"
+ },
+ "I|39.926005,-0.495396": {
+  "lat": "39.926005",
+  "lon": "-0.495396",
+  "direccion": "Plaza Constitucion, 2, 12415 Gaibiel, España"
+ },
+ "I|40.518129,0.158061": {
+  "lat": "40.518129",
+  "lon": "0.158061",
+  "direccion": "Calle de Sant Vicent, 27, 12360 Xert, España"
+ },
+ "I|39.202674,-0.386690": {
+  "lat": "39.202674",
+  "lon": "-0.38669",
+  "direccion": "Calle Delme, 38, 46687 Albalat de La Ribera, España"
+ },
+ "I|39.190236,-0.436689": {
+  "lat": "39.190236",
+  "lon": "-0.436689",
+  "direccion": "Calle San Sebastián, 12, 46680 Algemesí, España"
+ },
+ "I|39.499318,-0.348352": {
+  "lat": "39.499318",
+  "lon": "-0.348352",
+  "direccion": "Calle Cervantes, 23, 46120 Alboraia/alboraya, España"
+ },
+ "I|38.715360,-0.451817": {
+  "lat": "38.71536",
+  "lon": "-0.451817",
+  "direccion": "Plaça Major Dels Algars, 1, 03820 Els Algars, España"
  }
 }

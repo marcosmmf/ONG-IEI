@@ -20,7 +20,7 @@
     <h1>Carga del almacén de datos</h1>
 
     <!-- Formulario de carga: usa la API de carga (POST /carga, DELETE /almacen) -->
-    <form id="formulario" class="tarjeta">
+    <form id="formulario" class="tarjeta formulario-carga">
       <fieldset>
         <legend>Seleccione fuente</legend>
         <label class="opcion todas"><input type="checkbox" id="todas"> Seleccionar todas</label>
@@ -36,7 +36,7 @@
       <p id="mensaje" class="aviso" hidden></p>
     </form>
 
-    <section id="seccion-progreso" class="tarjeta" hidden>
+    <section id="seccion-progreso" class="tarjeta formulario-carga" hidden>
       <h2>Cargando…</h2>
       <div id="progreso" class="progreso"></div>
     </section>

@@ -59,26 +59,67 @@ async function buscar(evento) {
   }
   caja.innerHTML = `<p class="tenue">Buscando…</p>`;
   try {
-    const r = await pedir(`${API.busqueda}/entidades?${parametros}`);
-    total.textContent = `· ${r.total.toLocaleString("es")}`;
-    caja.innerHTML = r.entidades.length
-      ? r.entidades.map(e => `<article class="entidad">${fichaEntidad(e)}</article>`).join("") +
-        (r.total > r.entidades.length ? `<p class="tenue">Se muestran las ${r.entidades.length} primeras.</p>` : "")
-      : `<p class="tenue">No hay entidades con esos criterios.</p>`;
+    ultimo = await pedir(`${API.busqueda}/entidades?${parametros}`);
+    total.textContent = `· ${ultimo.total.toLocaleString("es")}`;
+    pintarResultados();
   } catch (e) {
+    ultimo = null;
     total.textContent = "";
     caja.innerHTML = `<p class="aviso">${esc(e.message)}</p>`;
   }
 }
 
+let ultimo = null;   // última respuesta de la búsqueda (para repintarla al cambiar de vista)
+
+/** Resultados como fichas (vista de mapa grande) o como tabla a todo el ancho (vista ancha). */
+function pintarResultados() {
+  if (!ultimo) return;
+  const caja = document.getElementById("resultados");
+  const { entidades, total } = ultimo;
+  if (!entidades.length) {
+    caja.innerHTML = `<p class="tenue">No hay entidades con esos criterios.</p>`;
+    return;
+  }
+  const mas = total > entidades.length ? `<p class="tenue">Se muestran las ${entidades.length} primeras.</p>` : "";
+  if (!document.body.classList.contains("ancha")) {
+    caja.innerHTML = entidades.map(e => `<article class="entidad">${fichaEntidad(e)}</article>`).join("") + mas;
+    return;
+  }
+  const web = u => u ? `<a href="${esc(/^https?:\/\//i.test(u) ? u : `https://${u}`)}" target="_blank" rel="noopener">${esc(u)}</a>` : "";
+  caja.innerHTML = `<div class="desplaza"><table class="tabla-resultados">
+      <thead><tr><th>Nombre</th><th>Tipo</th><th>Dirección</th><th>CP</th><th>Localidad</th><th>Provincia</th>
+        <th>Contacto</th><th>Web</th><th>Fuente</th></tr></thead>
+      <tbody>${entidades.map(e => `<tr>
+        <td class="partible">${esc(e.nombre)}${e.descripcion ? `<div class="tenue">${esc(e.descripcion)}</div>` : ""}</td>
+        <td><span class="tipo">${esc(TIPOS[e.tipo] || e.tipo)}</span></td>
+        <td>${esc(e.direccion)}</td><td class="sin-corte">${esc(e.codigo_postal || "")}</td><td>${esc(e.localidad)}</td>
+        <td>${esc(e.provincia)}</td><td class="tenue partible">${esc(e.contacto || "")}</td><td class="partible">${web(e.url)}</td>
+        <td class="sin-corte"><span class="punto ${esc(e.fuente)}"></span>${esc(e.fuente)}</td></tr>`).join("")}</tbody>
+    </table></div>${mas}`;
+}
+
 function cancelar() {
+  ultimo = null;
   document.getElementById("total").textContent = "";
   document.getElementById("resultados").innerHTML = `<p class="tenue">Rellena algún campo y pulsa Buscar.</p>`;
 }
 
+// ------------------------------------------------------------ vista de la página
+let mapa = null;
+function cambiarVista(vista) {
+  document.body.classList.toggle("ancha", vista === "ancha");
+  document.querySelectorAll(".vistas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.vista === vista));
+  try { localStorage.setItem("vista", vista); } catch { /* sin almacenamiento: no se recuerda */ }
+  pintarResultados();
+  if (mapa) {                      // el mapa ha cambiado de tamaño: recolocar España entera
+    mapa.invalidateSize();
+    mapa.fitBounds(ESPANA);
+  }
+}
+
 // --------------------------------------------------------------------- 3) mapa
 function iniciarMapa() {
-  const mapa = L.map("mapa", { minZoom: 4 }).fitBounds(ESPANA);
+  mapa = L.map("mapa", { minZoom: 4 }).fitBounds(ESPANA);
   // Teselas: CARTO Voyager si hay clave en web/config.js; si no, OpenStreetMap (no necesita clave)
   const clave = window.CONFIG?.CARTO_KEY;
   const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
@@ -152,6 +193,10 @@ async function mostrarDetalle(marcador, id) {
   const formulario = document.getElementById("formulario");
   formulario.addEventListener("submit", buscar);
   formulario.addEventListener("reset", cancelar);
+  document.querySelectorAll(".vistas button").forEach(b => b.addEventListener("click", () => cambiarVista(b.dataset.vista)));
+  let vista = "mapa";
+  try { vista = localStorage.getItem("vista") || "mapa"; } catch { /* sin almacenamiento */ }
+  cambiarVista(vista);
   await esperarAlmacen();
   rellenarDesplegables();
   iniciarMapa();

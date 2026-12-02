@@ -21,6 +21,8 @@
 .entidad:last-child { border-bottom: 0; }
 .entidad h3, .popup h3 { font-size: 15px; line-height: 1.3; margin-bottom: 6px; }
 .entidad p, .popup p { margin: 6px 0 0; font-size: 14px; }
+/* Nombres sin espacios (CAT: "AMAZAN:Promociósociocultural…") o webs largas: que partan y no se salgan */
+.entidad, .popup, .tabla-resultados .partible { overflow-wrap: anywhere; }
 .meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; }
 .descripcion { color: var(--tenue); font-size: 13px !important; }
 
@@ -66,7 +68,50 @@
 .pantalla-carga p { margin: 8px 0 22px; font-size: 14px; }
 .pantalla-carga .aviso { margin: 18px 0 0; }
 
+/* ------------------------------------------------------- selector de vista */
+.vistas { display: flex; padding: 2px; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--fondo); }
+.vistas button { height: 28px; padding: 0 10px; border: 0; font-size: 13px; font-weight: 400; color: var(--tenue); background: transparent; }
+.vistas button[aria-pressed="true"] { background: var(--superficie); color: var(--tinta); font-weight: 500; box-shadow: 0 0 0 1px var(--linea); }
+.derecha { display: flex; align-items: center; gap: 16px; }
+
+/* ---------- vista "mapa pequeño" (como el boceto del enunciado): formulario y, a su lado, el mapa
+   como una tarjeta; debajo, los resultados a todo el ancho */
+.ancha .buscador {
+  display: grid; height: auto;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  grid-template-areas: "formulario mapa" "resultados resultados";
+  gap: 24px 32px; align-items: start;
+  max-width: 1280px; margin: 0 auto; padding: 28px 24px 48px;
+}
+.ancha .lateral { display: contents; }
+.ancha #formulario, .ancha .resultados {
+  background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; padding: 22px 24px;
+}
+.ancha #formulario { grid-area: formulario; }
+.ancha .mapa-contenedor {
+  grid-area: mapa; height: 400px;
+  border: 1px solid var(--linea); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 6px 24px rgba(28, 35, 33, .10);
+}
+.ancha .resultados { grid-area: resultados; margin-top: 0; }
+.ancha .resultados h2 { font-size: 17px; margin-bottom: 14px; }
+
+.tabla-resultados { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla-resultados th, .tabla-resultados td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+.tabla-resultados th { font-size: 13px; font-weight: 500; color: var(--tenue); background: #faf9f6; position: sticky; top: 0; }
+.tabla-resultados tbody tr:hover { background: #faf9f6; }
+.tabla-resultados td:first-child { font-weight: 600; min-width: 240px; }
+.tabla-resultados .sin-corte { white-space: nowrap; }
+.tabla-resultados .partible { min-width: 140px; }
+.tabla-resultados .tenue { font-size: 13px; }
+.desplaza { overflow-x: auto; border: 1px solid var(--linea); border-radius: 10px; }
+
+@media (max-width: 1000px) {
+  .ancha .buscador { grid-template-columns: 1fr; grid-template-areas: "formulario" "mapa" "resultados"; }
+}
+
 @media (max-width: 860px) {
+  .vistas { display: none; }
   .buscador { grid-template-columns: 1fr; height: auto; }
   .mapa-contenedor { height: 70vh; order: -1; }
   .lateral { border-right: 0; }
