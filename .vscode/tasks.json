@@ -1,6 +1,6 @@
 {
     // Tareas para Antigravity / VS Code: Terminal > Run Task… (o Cmd+Shift+P > "Tasks: Run Task").
-    // Las dos lanzan ./arrancar.sh: las 5 APIs (8001-8005) y la web (8000), y hacen la carga inicial.
+    // Las dos lanzan ./arrancar.sh (en Windows, arrancar.ps1): las 5 APIs (8001-8005) y la web (8000), y hacen la carga inicial.
     // Para parar: Ctrl+C en el terminal de la tarea (o el icono de la papelera).
     "version": "2.0.0",
     "tasks": [
@@ -9,6 +9,7 @@
             "detail": "12 registros por fuente (datos/muestra/). Carga en segundos.",
             "type": "shell",
             "command": "./arrancar.sh --muestra",
+            "windows": { "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\arrancar.ps1 -Muestra" },
             "options": { "cwd": "${workspaceFolder}" },
             "isBackground": true,
             "problemMatcher": {
@@ -24,6 +25,7 @@
             "detail": "Las 3 fuentes enteras. Lo que no esté en la caché se geolocaliza con Selenium (la 1ª vez, horas).",
             "type": "shell",
             "command": "./arrancar.sh",
+            "windows": { "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\arrancar.ps1" },
             "options": { "cwd": "${workspaceFolder}" },
             "isBackground": true,
             "problemMatcher": {
